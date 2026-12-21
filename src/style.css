@@ -1,0 +1,324 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.weekday-root,
+.weekday-root * {
+  box-sizing: border-box;
+}
+
+.weekday-root {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--align, center);
+  justify-content: center;
+  overflow: hidden;
+  padding: var(--padding, 24px);
+  border-radius: var(--radius, 18px);
+  background: var(--background, transparent);
+  backdrop-filter: blur(var(--blur, 0px));
+  color: var(--primary, #fff);
+  font-family: var(--font-family, 'Segoe UI', system-ui, sans-serif);
+  font-weight: var(--font-weight, 300);
+  font-style: var(--font-style, normal);
+  text-align: var(--text-align, center);
+  text-transform: var(--transform, uppercase);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.weekday-root [hidden] {
+  display: none !important;
+}
+
+.weekday-content {
+  display: flex;
+  width: max-content;
+  flex: none;
+  flex-direction: column;
+  align-items: var(--align, center);
+  transform: scale(var(--scale, 1));
+  transform-origin: var(--origin, center center);
+}
+
+/* ==========================================================================
+   1. MONUMENT — Cinematic wide-tracked centerpiece
+   ========================================================================== */
+
+.style-monument {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--align, center);
+  gap: calc(var(--font-size, 72px) * 0.24);
+}
+
+.monument-word {
+  font-size: var(--font-size, 72px);
+  line-height: 1.02;
+  letter-spacing: var(--letter-spacing, 14px);
+  padding-inline-start: var(--optical-indent, 0px);
+  white-space: nowrap;
+  color: var(--primary);
+  text-shadow: var(--text-shadow, none);
+}
+
+.monument-rule {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 78%;
+  min-width: calc(var(--font-size, 72px) * 2.2);
+  height: max(1.5px, calc(var(--font-size, 72px) * 0.025));
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.weekday-root[data-align='left'] .monument-rule {
+  justify-content: flex-start;
+  background: linear-gradient(90deg, var(--accent) 0%, transparent 100%);
+}
+
+.weekday-root[data-align='right'] .monument-rule {
+  justify-content: flex-end;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 100%);
+}
+
+.monument-jewel {
+  width: max(4px, calc(var(--font-size, 72px) * 0.08));
+  height: max(4px, calc(var(--font-size, 72px) * 0.08));
+  transform: rotate(45deg);
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.weekday-root[data-orientation='vertical'] .style-monument {
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: calc(var(--font-size, 72px) * 0.28);
+}
+
+.weekday-root[data-orientation='vertical'] .monument-word {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  padding-inline-start: 0;
+  padding-block-start: var(--optical-indent, 0px);
+}
+
+.weekday-root[data-orientation='vertical'] .monument-rule {
+  width: max(1.5px, calc(var(--font-size, 72px) * 0.025));
+  min-width: 0;
+  height: calc(var(--font-size, 72px) * 4.2);
+  align-self: stretch;
+  background: linear-gradient(180deg, transparent 0%, var(--accent) 50%, transparent 100%);
+}
+
+/* ==========================================================================
+   2. 7-DAY RIBBON — Illuminated weekday bar
+   ========================================================================== */
+
+.style-ribbon {
+  --rib-size: max(12px, calc(var(--font-size, 72px) * 0.34));
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--rib-size) * 0.38);
+  padding: calc(var(--rib-size) * 0.34) calc(var(--rib-size) * 0.52);
+  border-radius: 999px;
+  border: 1px solid var(--muted-faint);
+  background: rgba(12, 16, 24, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.weekday-root[data-orientation='vertical'] .style-ribbon {
+  flex-direction: column;
+  border-radius: calc(var(--rib-size) * 0.9);
+  padding: calc(var(--rib-size) * 0.5) calc(var(--rib-size) * 0.36);
+  gap: calc(var(--rib-size) * 0.24);
+}
+
+.ribbon-sep {
+  width: max(2.5px, calc(var(--rib-size) * 0.12));
+  height: max(2.5px, calc(var(--rib-size) * 0.12));
+  border-radius: 50%;
+  background: var(--muted-faint);
+  flex: none;
+}
+
+.ribbon-day {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--rib-size) * 0.18);
+  padding: calc(var(--rib-size) * 0.26) calc(var(--rib-size) * 0.52);
+  border-radius: 999px;
+  font-size: var(--rib-size);
+  line-height: 1.05;
+  letter-spacing: clamp(0px, calc(var(--letter-spacing, 14px) * 0.22), 6px);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.weekday-root[data-orientation='vertical'] .ribbon-day {
+  flex-direction: row;
+  min-width: calc(var(--rib-size) * 3.2);
+  justify-content: space-between;
+  padding: calc(var(--rib-size) * 0.24) calc(var(--rib-size) * 0.48);
+}
+
+.ribbon-dot {
+  width: max(4px, calc(var(--rib-size) * 0.18));
+  height: max(4px, calc(var(--rib-size) * 0.18));
+  border-radius: 50%;
+  background: transparent;
+}
+
+.ribbon-day.is-active {
+  color: var(--primary);
+  font-weight: 700;
+  background: var(--accent-pill);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 0 18px var(--accent-glow);
+  text-shadow: var(--text-shadow, none);
+}
+
+.ribbon-day.is-active .ribbon-dot {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* ==========================================================================
+   3. BILINGUAL EDITORIAL — Refined primary + secondary hierarchy
+   ========================================================================== */
+
+.style-bilingual {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--align, center);
+  gap: calc(var(--font-size, 72px) * 0.18);
+}
+
+.bilingual-primary {
+  font-size: var(--font-size, 72px);
+  line-height: 1.02;
+  letter-spacing: var(--letter-spacing, 14px);
+  padding-inline-start: var(--optical-indent, 0px);
+  white-space: nowrap;
+  color: var(--primary);
+  text-shadow: var(--text-shadow, none);
+}
+
+.bilingual-divider {
+  width: calc(var(--font-size, 72px) * 1.1);
+  height: max(1.5px, calc(var(--font-size, 72px) * 0.025));
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.bilingual-secondary {
+  font-size: max(12px, calc(var(--font-size, 72px) * 0.28));
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: clamp(2px, calc(var(--letter-spacing, 14px) * 0.45), 14px);
+  color: var(--accent);
+  white-space: nowrap;
+  text-shadow: var(--text-shadow, none);
+  text-transform: uppercase;
+}
+
+.bilingual-secondary[data-mode='japanese'] {
+  text-transform: none;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+}
+
+.bilingual-secondary[data-mode='english'] {
+  font-style: italic;
+}
+
+.weekday-root[data-orientation='vertical'] .style-bilingual {
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: calc(var(--font-size, 72px) * 0.26);
+}
+
+.weekday-root[data-orientation='vertical'] .bilingual-primary {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  padding-inline-start: 0;
+  padding-block-start: var(--optical-indent, 0px);
+}
+
+.weekday-root[data-orientation='vertical'] .bilingual-divider {
+  width: max(1.5px, calc(var(--font-size, 72px) * 0.025));
+  height: calc(var(--font-size, 72px) * 2.2);
+}
+
+.weekday-root[data-orientation='vertical'] .bilingual-secondary {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* ==========================================================================
+   4. SCULPTURAL OUTLINE & DUAL-TONE ACCENT BAR
+   ========================================================================== */
+
+.style-accent {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(var(--font-size, 72px) * 0.32);
+}
+
+.accent-bar {
+  width: max(3px, calc(var(--font-size, 72px) * 0.065));
+  height: calc(var(--font-size, 72px) * 0.96);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--primary) 0%, var(--accent) 100%);
+  box-shadow: 0 0 18px var(--accent-glow);
+  flex: none;
+}
+
+.accent-word {
+  font-size: var(--font-size, 72px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: var(--letter-spacing, 14px);
+  padding-inline-start: var(--optical-indent, 0px);
+  white-space: nowrap;
+  color: var(--primary-ghost);
+  -webkit-text-stroke: var(--stroke-width, 2px) var(--primary);
+  paint-order: stroke fill;
+  filter: var(--outline-filter, none);
+}
+
+.weekday-root[data-align='right'] .style-accent {
+  flex-direction: row-reverse;
+}
+
+.weekday-root[data-orientation='vertical'] .style-accent {
+  flex-direction: column;
+  gap: calc(var(--font-size, 72px) * 0.28);
+}
+
+.weekday-root[data-orientation='vertical'] .accent-bar {
+  width: calc(var(--font-size, 72px) * 0.96);
+  height: max(3px, calc(var(--font-size, 72px) * 0.065));
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+}
+
+.weekday-root[data-orientation='vertical'] .accent-word {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  padding-inline-start: 0;
+  padding-block-start: var(--optical-indent, 0px);
+}

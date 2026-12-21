@@ -1,0 +1,16 @@
+{
+  "name": "@rayandu924/addon-weekday",
+  "private": true,
+  "license": "MIT",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@mywallpaper/sdk": "file:/home/rayan/projects/mywallpaper-v3-ideal/sdk/dist/mywallpaper-sdk-0.1.0.tgz"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}
