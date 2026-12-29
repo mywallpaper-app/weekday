@@ -1,0 +1,34 @@
+name: Publish add-on
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact SemVer version to publish (optional on tag push)
+        required: false
+        default: ''
+        type: string
+      urgent:
+        description: Mark as an urgent security fix
+        required: false
+        default: false
+        type: boolean
+
+permissions: {}
+
+jobs:
+  publish:
+    uses: mywallpaper/mywallpaper/.github/workflows/publish-addon.yml@main
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      origin: https://mywallpaper.app
+      version: ${{ inputs.version || '' }}
+      license: 'MIT'
+      systems: '["windows","linux"]'
+      access: '{"switches":[],"thisComputerPorts":[]}'
+      urgent: ${{ inputs.urgent || false }}
