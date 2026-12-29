@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@mywallpaper/sdk": "file:/home/rayan/projects/mywallpaper-v3-ideal/sdk/dist/mywallpaper-sdk-0.1.0.tgz"
+    "@mywallpaper/sdk": "file:../../mywallpaper-v3-ideal/sdk/dist/mywallpaper-sdk-0.1.0.tgz"
   },
   "devDependencies": {
     "vite": "^8.4.2"
