@@ -26,7 +26,7 @@ jobs:
       contents: read
       id-token: write
     with:
-      origin: https://mywallpaper.app
+      origin: https://api.mywallpaper.app
       version: ${{ inputs.version || '' }}
       license: 'MIT'
       systems: '["windows","linux"]'
