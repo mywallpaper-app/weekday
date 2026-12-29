@@ -8,8 +8,36 @@ const int = (label: string, min: number, max: number, fallback: number) =>
 
 export default defineAddon({
   id: 'rayandu924/weekday',
+  madeWithAi: true,
   systems: ['windows', 'linux'],
   places: ['layer', 'desktop', 'slot'],
+  surface: {
+    kind: 'vector',
+    items: [
+      {
+        content: { from: 'clockWeekday' },
+        fontSize: 'fontSize',
+        color: 'primaryColor',
+        lineHeight: 1.06,
+      },
+    ],
+    padding: 'padding',
+    radius: 'cornerRadius',
+    background: 'backgroundColor',
+    alignment: 'alignment',
+    fontFamily: 'fontFamily',
+    fontWeight: 'fontWeight',
+    fontStyle: 'fontStyle',
+    textTransform: 'textTransform',
+    letterSpacing: 'letterSpacing',
+    opacity: 'opacity',
+    shadowColor: 'shadowColor',
+    shadowStrength: 'shadowStrength',
+    locale: 'locale',
+    customNames: 'useCustomNames',
+    customDays: 'customDays',
+    gap: 8,
+  },
   settings: {
     display: section('display'),
     style: setting.list({
