@@ -86,6 +86,8 @@ export function secondaryLabel(now: Date, settings: Settings): string {
     return `S${w} · ${year}`
   }
   if (lang.startsWith('de')) return `KW ${w} · ${year}`
+  if (lang.startsWith('ru')) return `Нед ${w} · ${year}`
+  if (lang.startsWith('zh')) return `第${w}周 · ${year}`
   if (lang.startsWith('ja')) return `第${w}週 · ${year}`
   if (lang.startsWith('ko')) return `${w}주차 · ${year}`
   return `W${w} · ${year}`

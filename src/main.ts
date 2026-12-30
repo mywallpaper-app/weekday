@@ -188,17 +188,25 @@ resized.observe(root)
 resized.observe(content)
 document.fonts.addEventListener('loadingdone', fit)
 
-mw.onSettings(apply)
-mw.onSuspend(() => {
+const stopSettings = mw.onSettings(apply)
+const stopSurroundings = mw.onSurroundings(() => {
+  applyVisuals(mw.settings)
+  render()
+})
+const stopSuspend = mw.onSuspend(() => {
   window.clearTimeout(timer)
   timer = undefined
 })
-mw.onResume(() => {
+const stopResume = mw.onResume(() => {
   render()
   schedule()
 })
 mw.onDispose(() => {
   window.clearTimeout(timer)
+  stopSettings()
+  stopSurroundings()
+  stopSuspend()
+  stopResume()
   resized.disconnect()
   document.fonts.removeEventListener('loadingdone', fit)
   fonts.dispose()

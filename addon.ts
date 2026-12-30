@@ -65,7 +65,7 @@ export default defineAddon({
     locale: setting.list({
       label: 'locale',
       description: 'locale.about',
-      options: ['system', 'fr-FR', 'en-US', 'de-DE', 'es-ES', 'it-IT', 'pt-BR', 'ja-JP', 'ko-KR'],
+      options: ['system', 'fr-FR', 'en-US', 'de-DE', 'es-ES', 'it-IT', 'pt-BR', 'ru-RU', 'zh-CN', 'ja-JP', 'ko-KR'],
       default: 'system',
     }),
     customNames: section('customNames', { collapsed: true }),
