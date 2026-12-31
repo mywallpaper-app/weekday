@@ -3,7 +3,7 @@ name: Publish add-on
 on:
   push:
     tags:
-      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]*.[0-9]*.[0-9]*'
   workflow_dispatch:
     inputs:
       version:
@@ -21,7 +21,7 @@ permissions: {}
 
 jobs:
   publish:
-    uses: mywallpaper/mywallpaper/.github/workflows/publish-addon.yml@8fddc6e36e21bcd455ccca378762d46b8c5f637d
+    uses: mywallpaper/mywallpaper/.github/workflows/publish-addon.yml@19ab33d07bfe27b290961a15dcb90cd80c5fbc6c
     permissions:
       contents: read
       id-token: write
