@@ -21,7 +21,7 @@ permissions: {}
 
 jobs:
   publish:
-    uses: mywallpaper/mywallpaper/.github/workflows/publish-addon.yml@19ab33d07bfe27b290961a15dcb90cd80c5fbc6c
+    uses: mywallpaper-app/workflows/.github/workflows/publish-addon.yml@4183324ce09f21f2244c4e75c7cccd36143253eb
     permissions:
       contents: read
       id-token: write

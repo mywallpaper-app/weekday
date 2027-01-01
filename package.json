@@ -10,9 +10,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@mywallpaper/sdk": "file:../../mywallpaper-v3-ideal/sdk/dist/mywallpaper-sdk-1.0.0.tgz"
+    "@mywallpaper/sdk": "^1.0.0"
   },
   "devDependencies": {
+    "typescript": "^5.8.3",
     "vite": "^8.4.2"
   }
 }
